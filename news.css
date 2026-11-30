@@ -1,0 +1,73 @@
+/* ==================== NEWS ==================== */
+#news-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+    color: #ccc;
+}
+.news-card {
+	display: flex;
+	flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-top: 3px solid #45a049;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+    scroll-margin-top: 80px;
+    transition: background .2s ease;
+    overflow-wrap: anywhere;
+}
+.news-card:hover { background: rgba(255,255,255,.10); }
+.news-card-date { color: #70c875; font-size: 14px; }
+.news-card-title { color: white; font-size: 21px; margin: 10px 0 16px; }
+.news-card-image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: transparent;
+}
+.news-card-embed { width: 100%; height: 350px; border: 0; border-radius: 8px; }
+.news-card-text { font-size: 15px; line-height: 1.65; margin: 16px 0; }
+.news-card a { color: #70c875; }
+.news-card-toggle {
+    display: block;
+    margin-top: auto;
+    margin-left: auto;
+    padding: 8px 0;
+    background: transparent;
+    color: #70c875;
+    font-size: 14px;
+    font-weight: 600;
+}
+.news-card-toggle:hover { color: white; }
+.news-card [hidden] { display: none; }
+/* Le titre reste dans le flux, sans l'ancien espacement de 150px. */
+.pagetitle { padding: 80px 40px 0; margin: 0; }
+.pagetitle-container { position: static; width: auto; height: auto; padding: 0; }
+.pagetitle-container h2 { margin: 0; padding: 0; }
+@media (max-width: 1200px) {
+    .pagetitle { padding: 80px 20px 0; }
+	#news-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 750px) {
+    #news-cards { grid-template-columns: 1fr; padding: 20px 15px 30px; gap: 15px; }
+    .news-card { padding: 18px; }
+    .news-card-image { height: 200px; }
+}
+
+/* Smartphones */
+@media (max-width: 767px) {
+    #news-cards {
+        grid-template-columns: 1fr;
+    }
+}
