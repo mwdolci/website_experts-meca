@@ -193,13 +193,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 current += increment;
 
                 // arrondi
-                counter.innerText = (index === 0 ? "" : "+ ") + Math.ceil(current);
+                counter.innerText = Math.ceil(current);
 
                 requestAnimationFrame(updateCounter);
 
             } else {
 
-                counter.innerText = (index === 0 ? "" : "+ ") + target;
+                counter.innerText = target;
             }
         };
 

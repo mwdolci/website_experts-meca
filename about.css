@@ -1,0 +1,118 @@
+﻿/* ==================== CHIFFRES CLÉS ==================== */
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 50px;
+}
+
+.about-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    gap: 15px;
+}
+
+/* Séparateurs verticaux */
+.about-stat:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Pictogrammes */
+.about-stat-icon {
+    font-size: 36px;
+    color: #70c875;
+}
+
+/* Chiffres */
+.about-stat .number {
+    font-family: Arial, sans-serif;
+    font-size: 70px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    color: white;
+}
+
+/* Libellés */
+.about-stat-label {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: normal;
+    color: #cccccc;
+}
+
+/* Centrage des chiffres indépendamment du signe + */
+.about-stat .number {
+    position: relative;
+}
+
+/* Ajout du signe + devant les deux derniers compteurs */
+.about-stat:not(:first-child) .number::before {
+    content: "+";
+    position: absolute;
+    right: 100%;
+    margin-right: 10px;
+}
+
+.about-stat .number {
+    color: #70c875;
+    font-size: 70px;
+}
+
+
+/* ==================== RESPONSIVE PC ==================== */
+
+@media (min-width: 1201px) {
+    .pagetitle-container {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: auto;
+        height: auto;
+        padding: 60px 40px 0;
+    }
+}
+
+
+/* ==================== RESPONSIVE TABLETTE ==================== */
+
+@media (max-width: 1200px) {
+    .about-stat .number {
+        font-size: 55px;
+    }
+}
+
+
+/* ==================== RESPONSIVE SMARTPHONE ==================== */
+
+@media (max-width: 600px) {
+    .about-stats {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        padding: 20px;
+    }
+
+    .about-stat {
+        padding: 30px 10px;
+        gap: 10px;
+    }
+
+    .about-stat:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .about-stat .number {
+        font-size: 55px;
+    }
+
+    .about-stat-icon {
+        font-size: 30px;
+    }
+}
