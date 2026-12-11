@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VJGHKWFMK4"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-VJGHKWFMK4');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Marco Dolci">
+    <meta name="description" content="Site officiel pour les apprentis, experts et formateurs en mécanique du canton de Berne (région francophone). Informations sur les professions, examens et organisation du collège d'experts.">
+    <meta name="robots" content="index, follow">
+    <title>Collège d'experts - Parcours de formation</title>
+    <link rel="stylesheet" href="MainStyle.css?v=4.0.4">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/be_mini.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="parcours-formation.css?v=1.0.2">
+</head>
+<body class="parcours-page">
+    <div class="page-container">
+        <!-- En-tête que l'on doit retrouver sur toutes les pages du site web -->
+        <header class="entete">
+            <div class="bannier"> </div>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.svg" alt="BE" title="BE" />
+                </a>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li class="has-submenu">
+                        <a href="college.html">Collège</a>
+                        <ul class="sous-menu">
+                            <li><a href="about.html">A propos</a></li>
+                            <li><a href="orgchart.html">Organigramme</a></li>
+                            <li><a href="calendar.html">Calendrier annuel</a></li>
+                            <li><a href="news.html">News</a></li>
+                            <li><a href="becomeexpert.html">Devenir expert</a></li>
+                            <li><a href="partners.html">Nos partenaires</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a class="activemenu" href="professions.html">Professions</a>
+                        <ul class="sous-menu">
+                            <li><a href="polymec.html">Polymécanicien</a></li>
+                            <li><a href="mecaprod.html">Mécanicien de production</a></li>
+                            <li><a href="praticien.html">Praticien en mécanique</a></li>
+                            <li><a href="micromec.html">Micromécanicien</a></li>
+                            <li><a href="dessinateur.html">Dessinateur constructeur</a></li>
+							<li><a href="entreprises-formatrices.html">Entreprises formatrices</a></li>
+                            <li><a href="parcours-formation.html">Parcours de formation</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="examens.html">Examens</a>
+                        <ul class="sous-menu">
+                            <li><a href="tpi.html">Travail pratique individuel (TPI)</a></li>
+                            <li><a href="partiels.html">Examens partiels (EP)</a></li>
+                            <li><a href="cp.html">Connaissances professionnelles (CP)</a></li>
+                            <li><a href="vae.html">Validation des acquis de l'expérience (VAE)</a></li>
+                            <li><a href="https://www.osp-jb.ch/" class="result" target="_blank">Résultats</a></li>
+                        </ul>
+                    </li>
+                    <li class="smartphone-link"><a href="contact.html">Contacts</a></li>
+                    <li><a href="https://www.pkorg.ch/fr" class="pkorg-link" target="_blank">&#9679; PkOrg</a></li>
+                </ul>
+            </nav>
+            <div class="burger-menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </header>
+
+        <!-- Partie principale de la page -->
+        <main>
+            <div id="gradient-background"></div>
+            <div class="pagetitle"><div class="pagetitle-container"><h2>Construis ton parcours</h2></div></div>
+            <div class="parcours">
+                <div class="intro"><p>Commence avec ton apprentissage, puis choisis une possibilité à chaque étape pour construire ton avenir professionnel.</p><button type="button" class="reset" id="reset">Recommencer</button></div>
+                <div class="map" id="map" aria-live="polite"></div>
+                <p class="note">Les années sont cumulées depuis la fin de la scolarité obligatoire. Les formations de durée variable ne sont pas comptabilisées. Les conditions d’admission, équivalences et durées sont à confirmer auprès des établissements concernés.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pied de page que l'on doit retrouver sur toutes les pages du site web -->
+    <footer class="footer">
+        <section>
+            <div class="footergrid">
+                <div class="socialnetwork">
+                    <a href="https://www.linkedin.com/in/coll%C3%A8ge-d-experts-m%C3%A9canique-berne-section-francophone-bb02b0329/" target="_blank">
+                        <img src="images/logo_linkedin.png" alt="Profil LinkedIn du Collège d'experts mécanique Berne" />
+                    </a>
+                </div>
+                <div class="legalnotice">
+                    <a href="privacypolicy.html">Politique de confidentialité</a>
+                    <a href="legalnotice.html">Mentions légales</a>
+                </div>
+                <div class="contact">
+                    <a href="contact.html">Contacts</a>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2026 Collège experts mécanique Berne francophone - Site by M.Dolci</p>
+                </div>
+            </div>
+        </section>
+    </footer>
+    <div id="cookie-banner" class="cookie-banner">
+        Ce site utilise des cookies à des fins de mesure d'audience via Google Analytics.
+        <button id="cookie-ok">OK</button>
+    </div>
+    <script src="script.js?v=4.0.0"></script>
+    <script src="data/parcours-formation.js?v=1.0.0"></script>
+    <script src="parcours-formation.js?v=1.0.1"></script>
+</body>
+</html>

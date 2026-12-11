@@ -1,0 +1,36 @@
+.parcours button{font:inherit;cursor:pointer}.parcours button:focus-visible,.parcours select:focus-visible{outline:3px solid #111;outline-offset:3px}.parcours .reset{background:white;border:1px solid #aab8c5;border-radius:8px;padding:10px 16px}.parcours .map{padding:0;display:flex;flex-direction:column;gap:0}.parcours .row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:stretch}.parcours .time{border-right:2px solid #cbd5e1;text-align:right;padding:12px 12px 12px 0;color:#cbd5e1;font-size:13px}.parcours .time b{display:block;font-size:19px;color:#172b40}.parcours .box{border-radius:10px;padding:22px;min-width:0;color:white;min-height:120px}.parcours .box h2{margin:0 0 12px;font-size:21px}.parcours .box dl{display:grid;grid-template-columns:145px minmax(0,1fr);gap:6px;margin:0;font-size:15px}.parcours .box dt{font-weight:700}.parcours .box dd{margin:0}.parcours .box select{width:100%;font:inherit;padding:12px;border-radius:6px;border:0;margin:8px 0 14px;color:#172b40;background:white}.parcours .connector{margin-left:106px;text-align:center;font-size:25px;color:#64748b;height:38px;line-height:38px}.parcours .choices{padding:0}.parcours .choices h2{font-size:18px;margin:0 0 5px}.parcours .choices p{margin:0 0 14px;font-size:15px}.parcours .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.parcours .option{border:0;border-radius:8px;color:white;text-align:left;padding:14px;min-height:90px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.parcours .option:hover{filter:brightness(1.12)}.parcours .option span{font-size:14px}.parcours .edit{margin-top:14px;border:1px solid #ffffffaa;background:transparent;color:white;border-radius:6px;padding:7px 12px}.parcours .schools{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff66;font-size:14px}.parcours .schools a{color:white;text-decoration:underline;text-underline-offset:3px;display:block;margin-top:7px}.parcours .note{font-size:12px}.parcours .badge{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#cbd5e1}.parcours .mp{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px}.parcours .mp input{width:20px;height:20px}@media(max-width:550px){.parcours .row{grid-template-columns:54px 1fr;gap:8px}.parcours .time{padding-right:6px}.parcours .time b{font-size:15px}.parcours .connector{margin-left:62px}.parcours .box{padding:12px}.parcours .box dl{grid-template-columns:1fr;gap:3px}.parcours .box dd{margin-bottom:7px}.parcours .map{padding:0}.parcours .grid{grid-template-columns:1fr}}
+
+
+.parcours, .parcours * {box-sizing:border-box}
+.parcours {width:100%;margin:0 auto;padding:20px 40px 40px;color:#fff;font-size:15px;line-height:1.65}
+.parcours-page .pagetitle {padding:80px 40px 0;margin:0}
+.parcours-page .pagetitle-container {position:static;width:auto;height:auto;padding:0}
+.parcours-page .pagetitle-container h2 {margin:0;padding:0}
+.parcours .intro {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.parcours .intro p {margin:0;line-height:1.6;flex:1 1 300px;color:#ddd}
+.parcours .reset {background:#45a049;color:white;border:0}
+.parcours .time b {color:#fff}
+.parcours .connector {color:#aab8c5}
+.parcours .choices {min-width:0}
+.parcours .note {color:#ccc;line-height:1.6}
+.parcours .box a {overflow-wrap:anywhere}
+.parcours button:focus-visible,.parcours select:focus-visible {outline-color:#fff}
+@media(max-width:750px){.parcours-page .pagetitle{padding:80px 20px 0}.parcours{padding:20px 15px 30px}}
+
+/* Encadrés harmonisés avec les cartes d'actualités (news.css). */
+.parcours .box,
+.parcours .option {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-top: 3px solid #45a049;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+.parcours .option { transition: background .2s ease; }
+.parcours .option:hover { background: rgba(255,255,255,.10); filter: none; }
+.parcours .schools a { color: #70c875; }
+.parcours .edit { border-color: #70c875; color: #70c875; }
+.parcours .edit:hover { color: white; background: rgba(255,255,255,.06); }
+
+@media(max-width:1200px){.parcours-page .pagetitle{padding:80px 20px 0}.parcours{padding-left:20px;padding-right:20px}}
+@media(max-width:750px){.parcours{padding-left:15px;padding-right:15px}.parcours .grid{gap:15px}.parcours .box{padding:18px}}
