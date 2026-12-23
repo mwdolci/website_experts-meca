@@ -128,7 +128,7 @@
     "id": "22609526-1cda-4cef-aeeb-e3265b24ccc6"
   },
   {
-    "startDate": "2027-03-09",
+    "startDate": "2027-03-08",
     "endDate": "2027-03-18",
     "time": null,
 	"endTime": null,
@@ -337,7 +337,7 @@
   },
   {
     "startDate": "2027-06-07",
-    "endDate": "2027-06-18",
+    "endDate": "2027-06-17",
     "time": null,
 	"endTime": null,
     "title": "Période examens partiels PMC (mécanique)",
@@ -350,6 +350,22 @@
     "management": false,
     "provisional": false,
     "id": "debaa467-7868-4665-a045-447d12893737"
+  },
+  {
+    "startDate": "2027-06-18",
+    "endDate": null,
+    "time": "08:00",
+	"endTime": "16:00",
+    "title": "Correction examens partiels PMC",
+    "location": "CIP Technologie Tramelan",
+    "locationUrl": "https://www.google.com/maps/search/?api=1&query=Chemin+des+Lovi%C3%A8res+18,+Tramelan",
+    "candidates": false,
+    "trainers": false,
+    "experts": true,
+    "council": false,
+    "management": false,
+    "provisional": false,
+    "id": "8c9e3381-e720-4a95-a5ea-57f4f93ada1a"
   },
   {
     "startDate": "2027-06-15",
@@ -366,22 +382,6 @@
     "management": false,
     "provisional": false,
     "id": "2375593d-61dc-4f31-ac0b-81eae4f30dc6"
-  },
-  {
-    "startDate": "2027-06-25",
-    "endDate": null,
-    "time": "08:00",
-	"endTime": "16:00",
-    "title": "Correction examens partiels PMC",
-    "location": "CIP Technologie Tramelan",
-    "locationUrl": "https://www.google.com/maps/search/?api=1&query=Chemin+des+Lovi%C3%A8res+18,+Tramelan",
-    "candidates": false,
-    "trainers": false,
-    "experts": true,
-    "council": false,
-    "management": false,
-    "provisional": false,
-    "id": "8c9e3381-e720-4a95-a5ea-57f4f93ada1a"
   },
   {
     "startDate": "2027-06-23",
