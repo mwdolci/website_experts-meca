@@ -1,4 +1,4 @@
-﻿/* Gestion de la visibilité */
+/* Gestion de la visibilité */
 
 #calendar-table[hidden],
 #calendar-cards[hidden] {
@@ -9,43 +9,11 @@
 
 .calendar-toolbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     max-width: 1200px;
     margin: 20px auto;
     padding: 0 20px;
-}
-
-/* Sélecteur d'affichage */
-
-.calendar-toggle {
-    display: inline-flex;
-    gap: 4px;
-    padding: 5px;
-    background: #e9ecef;
-    border-radius: 12px;
-}
-
-.calendar-toggle button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: #aaaaaa;
-    font-size: 20px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.calendar-toggle button.active {
-    background: #fff;
-    color: #c8102e;
-    box-shadow: 0 2px 6px #00000015;
 }
 
 /* Conteneur principal */
@@ -107,6 +75,56 @@
     font-weight: 700;
     color: #c8102e;
     margin-bottom: 12px;
+}
+
+.calendar-date-trigger {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+}
+
+.calendar-date-tooltip {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 10;
+    width: max-content;
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #252a30;
+    color: #fff;
+    box-shadow: 0 4px 12px #0006;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease, visibility .15s;
+    box-sizing: border-box;
+    min-width: 110px;
+}
+
+.calendar-date-tooltip > span {
+    display: block;
+}
+
+.calendar-date-trigger:focus .calendar-date-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .calendar-date-trigger:hover .calendar-date-tooltip {
+        visibility: visible;
+        opacity: 1;
+        transition-delay: .2s;
+    }
+}
+
+.calendar-card:focus-within {
+    z-index: 2;
 }
 
 /* Titre */
@@ -181,6 +199,11 @@
     color: #5b21b6;
 }
 
+.calendar-badge.council {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
 /* Date provisoire */
 
 .calendar-provisional {
@@ -220,21 +243,7 @@
     color: #fbbf24;
 }
 
-.calendar-toggle {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid #ffffff20;
-}
-
-.calendar-toggle button {
-    color: #aaaaaa;
-}
-
-.calendar-toggle button.active {
-    background: #ffffff15;
-    color: #81c784;
-}
-
-/* Positionnement du tableau sous le sélecteur */
+/* Positionnement du tableau sous le filtre */
 #calendar-table {
     padding-top: 0;
 }
@@ -341,7 +350,4 @@
         grid-template-columns: 1fr;
     }
 
-    .calendar-toggle {
-        display: none;
     }
-}

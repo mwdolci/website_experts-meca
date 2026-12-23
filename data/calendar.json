@@ -9,6 +9,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -22,6 +23,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -35,6 +37,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -48,6 +51,7 @@
         "candidates": true,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -55,12 +59,13 @@
         "startDate": "2027-02-10",
         "endDate": null,
         "time": "17:30",
-        "title": "Séance infos candidats (partiel + TPI)",
+        "title": "Séance infos candidats (TPI + Partiel)",
         "location": "CIP Tramelan",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=CIP+Tramelan,+Chemin+des+Lovi%C3%A8res+13",
         "candidates": true,
         "trainers": true,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -74,6 +79,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -87,6 +93,7 @@
         "candidates": true,
         "trainers": true,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -100,6 +107,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -113,6 +121,7 @@
         "candidates": true,
         "trainers": true,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -126,6 +135,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -139,6 +149,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -152,6 +163,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -165,6 +177,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": true,
         "management": true,
         "provisional": false
     },
@@ -178,6 +191,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -191,6 +205,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -204,6 +219,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -217,6 +233,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -230,6 +247,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -243,6 +261,7 @@
         "candidates": true,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -256,6 +275,7 @@
         "candidates": true,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -269,6 +289,7 @@
         "candidates": true,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -282,6 +303,7 @@
         "candidates": true,
         "trainers": true,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -295,6 +317,7 @@
         "candidates": true,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -308,6 +331,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": false,
         "provisional": false
     },
@@ -321,6 +345,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -334,6 +359,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": true,
         "management": true,
         "provisional": false
     },
@@ -347,6 +373,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -360,6 +387,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -373,6 +401,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -386,6 +415,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -399,6 +429,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -412,6 +443,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -425,6 +457,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": true,
         "management": true,
         "provisional": false
     },
@@ -438,6 +471,7 @@
         "candidates": false,
         "trainers": false,
         "experts": true,
+		"council": false,
         "management": true,
         "provisional": false
     },
@@ -451,6 +485,7 @@
         "candidates": false,
         "trainers": false,
         "experts": false,
+		"council": false,
         "management": true,
         "provisional": false
     }

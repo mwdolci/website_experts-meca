@@ -17,7 +17,7 @@
     <meta name="robots" content="index, follow">
     <title>Collège d'experts - Calendrier</title>
     <link rel="stylesheet" href="MainStyle.css?v=4.0.7">
-    <link rel="stylesheet" href="calendar.css?v=2.0.6">
+    <link rel="stylesheet" href="calendar.css?v=2.0.8">
     <link rel="icon" type="image/png" sizes="16x16" href="images/be_mini.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
@@ -90,7 +90,7 @@
                 </div>
             </div>
 
-            <!-- Sélecteur du mode d'affichage -->
+            <!-- Filtre du calendrier -->
             <div class="calendar-toolbar">
                 <div class="calendar-filter">
                     <button id="btn-filter" type="button" aria-expanded="false">
@@ -116,25 +116,17 @@
                         </label>
 
                         <label>
+                            <input type="checkbox" value="council">
+                            Conseil
+                        </label>
+
+                        <label>
                             <input type="checkbox" value="management">
                             Management
                         </label>
                     </div>
                 </div>
 
-                <div class="calendar-toggle">
-                    <button id="btn-cards" class="active" type="button"
-                            aria-pressed="true" aria-label="Affichage en pavés"
-                            title="Affichage en pavés">
-                        <i class="fas fa-th-large"></i>
-                    </button>
-
-                    <button id="btn-table" type="button"
-                            aria-pressed="false" aria-label="Affichage en tableau"
-                            title="Affichage en tableau">
-                        <i class="fas fa-list"></i>
-                    </button>
-                </div>
             </div>
 
             <!-- Affichage sous forme de pavés -->
@@ -154,6 +146,7 @@
                                 <th>Candidats</th>
                                 <th>Formateurs</th>
                                 <th>Experts</th>
+                                <th>Conseil</th>
                                 <th>Management</th>
                             </tr>
                         </thead>
@@ -191,6 +184,6 @@
         <button id="cookie-ok">OK</button>
     </div>
     <script src="script.js?v=4.0.2"></script>
-	<script src="calendar.js?v=2.0.3"></script>
+	<script src="calendar.js?v=2.0.6"></script>
 </body>
 </html>

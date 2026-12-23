@@ -2,19 +2,18 @@ const calendarBody = document.getElementById('calendar-body');
 const calendarCards = document.getElementById('calendar-cards');
 const calendarTable = document.getElementById('calendar-table');
 
-const btnCards = document.getElementById('btn-cards');
-const btnTable = document.getElementById('btn-table');
-
 const btnFilter = document.getElementById('btn-filter');
 const filterOptions = document.getElementById('filter-options');
 const filterLabel = document.getElementById('filter-label');
 
 let calendarEvents = [];
+let calendarTooltipId = 0;
 
 const calendarRoles = {
     candidates: 'Candidats',
     trainers: 'Formateurs',
     experts: 'Experts',
+    council: 'Conseil',
     management: 'Management'
 };
 
@@ -47,7 +46,8 @@ function applyCalendarFilter() {
 
     const filteredEvents = calendarEvents.filter(event =>
         selectedRoles.length === 0 ||
-        selectedRoles.some(role => event[role] === true)
+        selectedRoles.some(role => event[role] === true ||
+            (role === 'management' && event.council === true))
     );
 
     // Actualisation des deux modes d'affichage
@@ -110,6 +110,25 @@ function formatEventDate(event) {
     }
 
     return event.provisional ? `(${date})` : date;
+}
+
+// Numéro de semaine ISO 8601 (calcul en UTC)
+function getISOWeek(date) {
+    const day = new Date(date + 'T00:00:00Z');
+    day.setUTCDate(day.getUTCDate() + 4 - (day.getUTCDay() || 7));
+    const year = day.getUTCFullYear();
+    const yearStart = new Date(Date.UTC(year, 0, 1));
+    const week = Math.ceil(((day - yearStart) / 86400000 + 1) / 7);
+    return { year, week };
+}
+
+function formatEventWeek(event) {
+    const start = getISOWeek(event.startDate);
+    const end = getISOWeek(event.endDate || event.startDate);
+    const label = week => String(week).padStart(2, '0');
+    return start.year === end.year && start.week === end.week
+        ? `S${label(start.week)}`
+        : `S${label(start.week)}–${label(end.week)}`;
 }
 
 // Création du lien vers le lieu
@@ -214,11 +233,30 @@ function createCalendarCard(event) {
     }
 
     // Date
-    card.appendChild(createCalendarElement(
-        'div',
-        'calendar-card-date',
-        formatEventDate(event)
-    ));
+    const dateRow = createCalendarElement('div', 'calendar-card-date');
+    const trigger = createCalendarElement('span', 'calendar-date-trigger');
+    trigger.tabIndex = 0;
+    trigger.appendChild(createCalendarElement('span', '', formatEventDate(event)));
+
+    const weekday = date => capitalize(formatCalendarDate(date, { weekday: 'long' }));
+    const dayLabel = event.endDate && event.endDate !== event.startDate
+        ? `${weekday(event.startDate)} – ${weekday(event.endDate)}`
+        : weekday(event.startDate);
+    const weekLabel = formatEventWeek(event).slice(1);
+    const tooltip = createCalendarElement('span', 'calendar-date-tooltip');
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.id = `calendar-date-tooltip-${++calendarTooltipId}`;
+    tooltip.appendChild(createCalendarElement('span', '', dayLabel));
+    tooltip.appendChild(createCalendarElement('span', '',
+        `${weekLabel.includes('–') ? 'Semaines' : 'Semaine'} ${weekLabel}`));
+    trigger.setAttribute('aria-describedby', tooltip.id);
+    trigger.appendChild(tooltip);
+    trigger.addEventListener('click', () => trigger.focus());
+    trigger.addEventListener('keydown', e => {
+        if (e.key === 'Escape') trigger.blur();
+    });
+    dateRow.appendChild(trigger);
+    card.appendChild(dateRow);
 
     // Date provisoire
     if (event.provisional) {
@@ -334,21 +372,25 @@ function setCalendarView(view) {
     calendarCards.hidden = !isCards;
     calendarTable.hidden = isCards;
 
-    btnCards.classList.toggle('active', isCards);
-    btnTable.classList.toggle('active', !isCards);
+}
 
-    btnCards.setAttribute('aria-pressed', String(isCards));
-    btnTable.setAttribute('aria-pressed', String(!isCards));
+// L'URL est l'unique source de vérité pour le mode d'affichage.
+function updateCalendarView() {
+    const url = new URL(window.location.href);
+    setCalendarView(url.searchParams.get('view'));
+}
 
-    // Mémorisation de la préférence
-    try {
-        if (!window.matchMedia('(max-width: 600px)').matches) {
-            savedView = isCards ? 'cards' : 'table';
-            localStorage.setItem('calendarView', savedView);
-        };
-    } catch (error) {
-        // L'affichage reste fonctionnel sans stockage local.
+function toggleCalendarView() {
+    const url = new URL(window.location.href);
+
+    if (url.searchParams.get('view') === 'table') {
+        url.searchParams.delete('view');
+    } else {
+        url.searchParams.set('view', 'table');
     }
+
+    history.replaceState(history.state, '', url);
+    updateCalendarView();
 }
 
 // Chargement du calendrier
@@ -386,43 +428,25 @@ async function loadCalendar() {
 
         const cell = calendarBody.insertRow().insertCell();
 
-        cell.colSpan = 9;
+        cell.colSpan = 5 + Object.keys(calendarRoles).length;
         cell.textContent = message;
     }
 }
 
-// Événements des boutons
-btnCards.addEventListener('click', () => {
-    setCalendarView('cards');
+// Raccourci caché : Ctrl + Alt + T
+document.addEventListener('keydown', event => {
+    if (!event.ctrlKey || !event.altKey || event.shiftKey || event.metaKey ||
+        event.code !== 'KeyT' || event.repeat || event.isComposing ||
+        event.getModifierState('AltGraph')) return;
+
+    if (event.target instanceof Element &&
+        event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+
+    event.preventDefault();
+    toggleCalendarView();
 });
 
-btnTable.addEventListener('click', () => {
-    setCalendarView('table');
-});
-
-// Récupération de la préférence
-let savedView = 'cards';
-
-try {
-    savedView = localStorage.getItem('calendarView') || 'cards';
-} catch (error) {
-    // Affichage par défaut sous forme de pavés.
-}
-
-// Détection du format smartphone
-const smartphone = window.matchMedia('(max-width: 600px)');
-
-// Adaptation du mode d'affichage
-function updateCalendarView() {
-    if (smartphone.matches) {
-        setCalendarView('cards');
-    } else {
-        setCalendarView(savedView);
-    }
-}
-
-// Détection du changement de taille d'écran
-smartphone.addEventListener('change', updateCalendarView);
+window.addEventListener('popstate', updateCalendarView);
 
 // Initialisation
 updateCalendarView();
