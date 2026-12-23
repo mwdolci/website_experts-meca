@@ -1,5 +1,13 @@
 [
   {
+    "id": "calendar_fonctionnalites",
+    "date": "2026-12-23",
+    "title": "Calendrier : de nouvelles fonctionnalités",
+    "image": "images/calendar_fonctionnalites.png",
+    "summary": "Le calendrier annuel du Collège d'experts évolue avec une interface modernisée et de nouvelles fonctionnalités pour faciliter votre organisation.",
+    "contentHtml": "Le calendrier annuel du Collège d'experts évolue pour offrir une expérience plus intuitive et faciliter votre organisation. <br/><br/> <strong>Une interface modernisée</strong><br/> Un affichage adapté aux ordinateurs et aux smartphones, avec des filtres permettant de visualiser uniquement les événements qui vous concernent. <br/><br/> <strong>Abonnez-vous à notre calendrier</strong><br/> Retrouvez automatiquement les événements qui vous concernent dans votre calendrier personnel (Outlook, Google Agenda, Apple Calendrier, etc.) et bénéficiez de la synchronisation des modifications. <br/><br/> <strong>Ajoutez un événement individuellement</strong><br/> Une nouvelle icône disponible sur chaque événement vous permet de l'ajouter directement à votre calendrier personnel, sans abonnement. <br/><br/> Ces nouvelles fonctionnalités sont disponibles dès à présent ! <br/><br/> 👉 <a href=\"calendar.html\">Accéder au calendrier annuel</a>"
+  },
+  {
     "id": "ag2026",
     "date": "2026-11-24",
     "title": "Assemblée générale 2026",

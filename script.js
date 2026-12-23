@@ -290,16 +290,16 @@ boites.forEach(boite => {
 // Pour afficher les news en page d'accueil
 const news = [
 	{
+		date: "News: 23/12/2026",
+		title: "Calendrier : découvrez les nouvelles fonctionnalités et synchronisez vos événements avec votre calendrier personnel !",
+		linkText: "En savoir plus",
+		linkUrl: "news.html#calendar_fonctionnalites"
+	},
+	{
 		date: "News: 24/11/2026",
 		title: "Assemblée générale 2026 : retour sur cette rencontre annuelle et bienvenue à nos 9 nouveaux expert(e)s !",
 		linkText: "En savoir plus",
 		linkUrl: "news.html#ag2026"
-	},
-	{
-		date: "News: 19/11/2026",
-		title: "Le calendrier 2027 est en ligne !",
-		linkText: "Consulter le calendrier",
-		linkUrl: "calendar.html"
 	},
 	{
 		date: "News: 01/10/2026",
