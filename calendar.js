@@ -88,6 +88,11 @@ function capitalize(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+// Formatage de l'heure, sans durée par défaut
+function formatEventTime(event) {
+    return event.time ? (event.endTime ? `${event.time} – ${event.endTime}` : event.time) : '';
+}
+
 // Formatage de la date d'un événement
 function formatEventDate(event) {
     const full = {
@@ -167,7 +172,7 @@ function renderTable(events) {
 
         addCalendarCell(row, formatEventDate(event));
         addCalendarCell(row, event.endDate ? '-' : capitalize(day));
-        addCalendarCell(row, event.time || '-');
+        addCalendarCell(row, formatEventTime(event) || '-');
         addCalendarCell(row, event.title);
 
         const locationCell = addCalendarCell(
@@ -278,7 +283,7 @@ function createCalendarCard(event) {
     if (event.time) {
         card.appendChild(createCardInfo(
             'far fa-clock',
-            event.time
+            formatEventTime(event)
         ));
     }
 
@@ -451,3 +456,33 @@ window.addEventListener('popstate', updateCalendarView);
 // Initialisation
 updateCalendarView();
 loadCalendar();
+
+// Abonnement indépendant du filtre d'affichage
+const subscribeDialog = document.getElementById('calendar-subscribe');
+const subscribeGroup = document.getElementById('subscribe-group');
+const subscribeUrl = document.getElementById('subscribe-url');
+const subscribeStatus = document.getElementById('subscribe-status');
+
+function updateSubscriptionUrl() {
+    subscribeUrl.value = `https://www.experts-meca.ch/ics/${subscribeGroup.value}.ics`;
+    subscribeStatus.textContent = '';
+}
+
+document.getElementById('btn-subscribe').addEventListener('click', () => {
+    updateSubscriptionUrl();
+    subscribeDialog.showModal();
+    subscribeGroup.focus();
+});
+
+subscribeGroup.addEventListener('change', updateSubscriptionUrl);
+
+document.getElementById('subscribe-copy').addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(subscribeUrl.value);
+        subscribeStatus.textContent = 'Lien copié !';
+    } catch {
+        subscribeUrl.focus();
+        subscribeUrl.select();
+        subscribeStatus.textContent = 'Copiez le lien sélectionné manuellement.';
+    }
+});

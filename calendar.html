@@ -17,7 +17,7 @@
     <meta name="robots" content="index, follow">
     <title>Collège d'experts - Calendrier</title>
     <link rel="stylesheet" href="MainStyle.css?v=4.0.7">
-    <link rel="stylesheet" href="calendar.css?v=2.0.9">
+    <link rel="stylesheet" href="calendar.css?v=2.0.11">
     <link rel="icon" type="image/png" sizes="16x16" href="images/be_mini.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
@@ -127,7 +127,47 @@
                     </div>
                 </div>
 
+                <button id="btn-subscribe" type="button" aria-haspopup="dialog">
+                    <i class="fas fa-plus" aria-hidden="true"></i> S'abonner
+                </button>
             </div>
+
+            <dialog id="calendar-subscribe" aria-labelledby="subscribe-title">
+                <form method="dialog" class="subscribe-heading">
+                    <h2 id="subscribe-title">S'abonner au calendrier</h2>
+                    <button type="submit" aria-label="Fermer">×</button>
+                </form>
+                <p>Retrouvez automatiquement les événements du Collège d'experts dans votre calendrier personnel.</p>
+                <label for="subscribe-group">Choisir un calendrier</label>
+                <select id="subscribe-group">
+                    <option value="candidats">Candidats</option>
+                    <option value="formateurs">Formateurs</option>
+                    <option value="experts">Experts</option>
+                    <option value="conseil">Conseil</option>
+                    <option value="management">Management</option>
+                    <option value="tous">Tous les événements</option>
+                </select>
+                <label for="subscribe-url">Adresse d'abonnement</label>
+                <div class="subscribe-copy">
+                    <input id="subscribe-url" type="url" readonly>
+                    <button id="subscribe-copy" type="button">Copier le lien</button>
+                </div>
+                <div id="subscribe-status" role="status"></div>
+                <h3>Comment s'abonner ?</h3>
+                <details>
+                    <summary>Outlook</summary>
+                    <p>Calendrier → Ajouter un calendrier → S'abonner à partir du web (ou À partir d'Internet dans Outlook classique). Collez le lien et confirmez.</p>
+                </details>
+                <details>
+                    <summary>Google Agenda</summary>
+                    <p>Sur ordinateur, à côté de « Autres agendas », cliquez sur + → À partir de l'URL. Collez le lien et ajoutez l'agenda.</p>
+                </details>
+                <details>
+                    <summary>Apple Calendrier</summary>
+                    <p>Sur Mac : Fichier → Nouvel abonnement à un calendrier. Sur iPhone : Calendrier → Calendriers → Ajouter un calendrier → Ajouter un calendrier avec abonnement. Collez le lien et confirmez.</p>
+                </details>
+                <p class="subscribe-note">Les mises à jour sont automatiques. Selon votre application, elles peuvent prendre plusieurs heures, voire plus de 24 heures. Le calendrier est en lecture seule.</p>
+            </dialog>
 
             <!-- Affichage sous forme de pavés -->
             <div id="calendar-cards"></div>
@@ -184,6 +224,6 @@
         <button id="cookie-ok">OK</button>
     </div>
     <script src="script.js?v=4.0.3"></script>
-	<script src="calendar.js?v=2.0.7"></script>
+	<script src="calendar.js?v=2.0.8"></script>
 </body>
 </html>

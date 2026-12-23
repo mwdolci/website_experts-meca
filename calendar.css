@@ -9,7 +9,9 @@
 
 .calendar-toolbar {
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
     align-items: center;
     max-width: 1200px;
     margin: 20px auto;
@@ -351,3 +353,147 @@
     }
 
     }
+/* Abonnement au calendrier */
+#btn-subscribe {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid #45a049;
+    border-radius: 8px;
+    background: rgba(76, 175, 80, .12);
+    color: #a5d6a7;
+    font-size: 14px;
+    cursor: pointer;
+}
+#btn-subscribe:hover { background: rgba(76, 175, 80, .25); }
+#calendar-subscribe {
+    box-sizing: border-box;
+    width: min(540px, calc(100% - 32px));
+    max-height: 85vh;
+    overflow: auto;
+    margin: auto;
+    padding: 24px;
+    background: #1b2025;
+    color: #fff;
+    border: 1px solid #ffffff30;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px #0008;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+#calendar-subscribe::backdrop { background: #0009; }
+#calendar-subscribe .subscribe-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+}
+#calendar-subscribe h2 { font-size: 21px; margin: 0; color: #fff; }
+#calendar-subscribe h3 { font-size: 16px; margin: 16px 0 8px; color: #fff; }
+#calendar-subscribe p { margin: 10px 0 16px; color: #ddd; }
+#calendar-subscribe label { display: block; margin: 12px 0 6px; font-weight: 600; }
+#calendar-subscribe select, #calendar-subscribe input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ffffff35;
+    border-radius: 6px;
+    background: #252a30;
+    color: #fff;
+    font: inherit;
+}
+#calendar-subscribe button {
+    cursor: pointer;
+    border: 1px solid #45a049;
+    border-radius: 6px;
+    padding: 10px;
+    background: #326b35;
+    color: #fff;
+    font: inherit;
+}
+#calendar-subscribe .subscribe-heading button {
+    background: transparent;
+    border: 0;
+    font-size: 26px;
+    padding: 0 8px;
+}
+.subscribe-copy { display: flex; gap: 8px; }
+#subscribe-copy { flex-shrink: 0; }
+#subscribe-status { min-height: 1.5em; color: #a5d6a7; }
+#calendar-subscribe details { border-top: 1px solid #ffffff20; padding: 9px 0; }
+#calendar-subscribe summary { cursor: pointer; font-weight: 600; }
+#calendar-subscribe .subscribe-note { font-size: 12px; color: #bbb; margin-bottom: 0; }
+@media (max-width: 480px) {
+    #calendar-subscribe { padding: 16px; }
+    .subscribe-copy { flex-direction: column; }
+}
+
+
+/* Fenêtre d'abonnement compacte : neutralise les accordéons globaux. */
+#calendar-subscribe {
+    padding: 20px 24px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: #626b70 #1b2025;
+}
+#calendar-subscribe::-webkit-scrollbar { width: 7px; }
+#calendar-subscribe::-webkit-scrollbar-track { background: #1b2025; }
+#calendar-subscribe::-webkit-scrollbar-thumb { background: #626b70; border-radius: 8px; }
+#calendar-subscribe p { margin: 8px 0 12px; }
+#calendar-subscribe label { margin: 10px 0 5px; }
+#calendar-subscribe h3 { margin: 10px 0 8px; }
+#calendar-subscribe #subscribe-status { min-height: 0; }
+#calendar-subscribe #subscribe-status:not(:empty) { margin-top: 6px; }
+#calendar-subscribe details {
+    display: block;
+    margin: 0 0 6px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #ffffff25;
+    border-radius: 6px;
+    box-shadow: none;
+}
+#calendar-subscribe details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0;
+    padding: 8px 12px;
+    background: transparent;
+    color: #eee;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+    text-align: left;
+}
+#calendar-subscribe details > summary::-webkit-details-marker { display: none; }
+#calendar-subscribe details > summary::before { content: none; }
+#calendar-subscribe details > summary::after {
+    content: '';
+    position: static;
+    width: 7px;
+    height: 7px;
+    border: solid #a5d6a7;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin: 0 2px 3px 12px;
+    background: none;
+}
+#calendar-subscribe details[open] > summary::after { transform: rotate(225deg); }
+#calendar-subscribe details > summary:hover { background: #ffffff09; }
+#calendar-subscribe details > p { margin: 0; padding: 4px 12px 12px; font-size: 13px; }
+#calendar-subscribe .subscribe-note { margin: 12px 0 0; line-height: 1.45; }
+@media (max-width: 480px) {
+    #calendar-subscribe { padding: 16px; }
+}
