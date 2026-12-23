@@ -261,6 +261,7 @@ function createCalendarCard(event) {
         if (e.key === 'Escape') trigger.blur();
     });
     dateRow.appendChild(trigger);
+    dateRow.appendChild(createEventExportButton(event));
     card.appendChild(dateRow);
 
     // Date provisoire
@@ -486,3 +487,72 @@ document.getElementById('subscribe-copy').addEventListener('click', async () => 
         subscribeStatus.textContent = 'Copiez le lien sélectionné manuellement.';
     }
 });
+
+
+// Export individuel : mêmes conventions iCalendar que les flux d'abonnement.
+function buildEventIcs(event) {
+    if (!event.id) throw new Error('Identifiant manquant');
+    const escape = value => String(value).replace(/\\/g, '\\\\')
+        .replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+    const day = value => value.replace(/-/g, '');
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const end = event.endDate || event.startDate;
+    const local = (date, time) => day(date) + 'T' + time.replace(/:/g, '').padEnd(6, '0');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0',
+        'PRODID:-//College Experts Meca//Calendrier//FR', 'CALSCALE:GREGORIAN',
+        ...["BEGIN:VTIMEZONE", "TZID:Europe/Zurich", "BEGIN:DAYLIGHT", "DTSTART:19960331T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "END:DAYLIGHT", "BEGIN:STANDARD", "DTSTART:19961027T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "END:STANDARD", "END:VTIMEZONE"],
+        'BEGIN:VEVENT', 'UID:' + escape(event.id) + '@college-experts', 'DTSTAMP:' + stamp];
+    if (event.time) {
+        lines.push('DTSTART;TZID=Europe/Zurich:' + local(event.startDate, event.time));
+        if (event.endTime) lines.push('DTEND;TZID=Europe/Zurich:' + local(end, event.endTime));
+    } else {
+        const next = new Date(end + 'T00:00:00Z');
+        next.setUTCDate(next.getUTCDate() + 1);
+        lines.push('DTSTART;VALUE=DATE:' + day(event.startDate),
+            'DTEND;VALUE=DATE:' + day(next.toISOString().slice(0, 10)), 'TRANSP:TRANSPARENT');
+    }
+    lines.push('SUMMARY:' + escape((event.provisional ? '[Provisoire] ' : '') + event.title),
+        'STATUS:' + (event.provisional ? 'TENTATIVE' : 'CONFIRMED'));
+    if (event.location) lines.push('LOCATION:' + escape(event.location));
+    if (event.locationUrl) lines.push('DESCRIPTION:' + escape('Lieu : ' + event.locationUrl));
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    const encoder = new TextEncoder();
+    const fold = line => {
+        let result = '', count = 0;
+        for (const char of line) {
+            const size = encoder.encode(char).length;
+            if (count + size > 75) { result += '\r\n '; count = 1; }
+            result += char;
+            count += size;
+        }
+        return result;
+    };
+    return lines.map(fold).join('\r\n') + '\r\n';
+}
+
+function createEventExportButton(event) {
+    const button = createCalendarElement('button', 'calendar-event-export');
+    button.type = 'button';
+    button.title = 'Ajouter à mon calendrier';
+    button.setAttribute('aria-label', button.title);
+    const icon = createCalendarElement('i', 'far fa-calendar-plus');
+    icon.setAttribute('aria-hidden', 'true');
+    button.appendChild(icon);
+    button.addEventListener('click', () => {
+        try {
+            const url = URL.createObjectURL(new Blob([buildEventIcs(event)], {type: 'text/calendar;charset=utf-8'}));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = event.startDate + '-' + event.title.normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').slice(0, 80) + '.ics';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
+        } catch (error) {
+            console.error(error);
+            alert("Impossible d'exporter cet événement.");
+        }
+    });
+    return button;
+}

@@ -497,3 +497,33 @@
 @media (max-width: 480px) {
     #calendar-subscribe { padding: 16px; }
 }
+
+
+/* Export individuel du rendez-vous */
+.calendar-card-date {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+.calendar-card-date .calendar-event-export {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: -5px -5px -5px 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #81c784;
+    font-size: 18px;
+    cursor: pointer;
+}
+.calendar-card-date .calendar-event-export:hover,
+.calendar-card-date .calendar-event-export:focus-visible {
+    border-color: #81c784;
+    background: rgba(129,199,132,.12);
+}
