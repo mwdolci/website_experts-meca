@@ -61,7 +61,7 @@
         "candidates": true,
         "trainers": true,
         "experts": false,
-        "management": false,
+        "management": true,
         "provisional": false
     },
     {
